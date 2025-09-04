@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>エンバーストーリア キャラクター一覧</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f7f7f7; }
+  h1 { margin-bottom: 20px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  input, select { padding: 6px; font-size: 14px; }
+  .character-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .character-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+  .character-card:hover { transform: scale(1.03); }
+  .character-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>エンバーストーリア キャラクター一覧</h1>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="キャラ名で検索">
+  <select id="filter-job">
+    <option value="">職業を選択</option>
+    <option value="戦士">戦士</option>
+    <option value="魔法使い">魔法使い</option>
+    <option value="弓使い">弓使い</option>
+  </select>
+  <select id="filter-element">
+    <option value="">属性を選択</option>
+    <option value="火">火</option>
+    <option value="氷">氷</option>
+    <option value="風">風</option>
+  </select>
+</div>
+
+<div class="character-list" id="list"></div>
+
+<script>
+// キャラデータ
+const characters = [
+  {name:"キャラ1", job:"戦士", element:"火", img:"img/char1.png"},
+  {name:"キャラ2", job:"魔法使い", element:"氷", img:"img/char2.png"},
+  {name:"キャラ3", job:"弓使い", element:"風", img:"img/char3.png"},
+  {name:"キャラ4", job:"戦士", element:"氷", img:"img/char4.png"}
+];
+
+// 描画関数
+function renderList(filterName="", filterJob="", filterElement="") {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  characters
+    .filter(c => 
+      c.name.includes(filterName) &&
+      (filterJob === "" || c.job === filterJob) &&
+      (filterElement === "" || c.element === filterElement)
+    )
+    .forEach(c => {
+      list.innerHTML += `
+        <div class="character-card">
+          <img src="${c.img}" alt="${c.name}">
+          <h2>${c.name}</h2>
+          <p>職業: ${c.job}</p>
+          <p>属性: ${c.element}</p>
+        </div>
+      `;
+    });
+}
+
+// イベント設定
+document.getElementById("search").addEventListener("input", updateFilters);
+document.getElementById("filter-job").addEventListener("change", updateFilters);
+document.getElementById("filter-element").addEventListener("change", updateFilters);
+
+function updateFilters() {
+  const name = document.getElementById("search").value;
+  const job = document.getElementById("filter-job").value;
+  const element = document.getElementById("filter-element").value;
+  renderList(name, job, element);
+}
+
+// 初期表示
+renderList();
+</script>
+</body>
+</html>
